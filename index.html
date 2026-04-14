@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regex to ε-NFA & DFA Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Cytoscape.js for graph rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Regex to ε-NFA & DFA Visualizer</h1>
+            <p>Convert Regular Expressions systematically (Thompson's & Subset Construction)</p>
+        </header>
+        
+        <main>
+            <div class="input-panel">
+                <div class="builder-screen">
+                    <div id="regex-display" class="regex-display empty">Enter your regex...</div>
+                    <button id="backspace-btn" class="control-btn" title="Backspace">⌫</button>
+                    <button id="clear-btn" class="control-btn" title="Clear All">C</button>
+                </div>
+                
+                <div class="regex-keyboard">
+                    <div class="key-group alpha-group">
+                        <button class="key-btn alpha-btn" data-val="a">a</button>
+                        <button class="key-btn alpha-btn" data-val="b">b</button>
+                        <button class="key-btn alpha-btn" data-val="c" id="btn-c">c</button>
+                        <button class="key-btn alpha-btn" data-val="0">0</button>
+                        <button class="key-btn alpha-btn" data-val="1">1</button>
+                        
+                        <!-- Dynamic Custom Symbol Appender -->
+                        <div class="custom-sym-wrapper">
+                            <input type="text" id="custom-sym-input" maxlength="1" placeholder="x" autocomplete="off" spellcheck="false" title="Add a custom symbol (a-z, A-Z, 0-9)">
+                            <button id="add-sym-btn" class="add-sym-btn">+</button>
+                        </div>
+                    </div>
+                    <div class="key-group">
+                        <!-- Operators with explicit concatenation (.) -->
+                        <button class="key-btn op-btn" data-val="|" title="Union (OR)">|</button>
+                        <button class="key-btn op-btn" data-val="." title="Concatenation">.</button>
+                        <button class="key-btn op-btn" data-val="*" title="Kleene Star">*</button>
+                    </div>
+                    <div class="key-group">
+                        <button class="key-btn paren-btn" data-val="(">(</button>
+                        <button class="key-btn paren-btn" data-val=")">)</button>
+                    </div>
+                </div>
+                
+                <button id="convert-btn" class="main-action-btn">Convert Automata</button>
+            </div>
+            
+            <div id="error-message" class="error-hidden"></div>
+            
+            <div class="visualization-container">
+                <!-- Navigation Tabs -->
+                <div class="tab-header">
+                    <button class="view-tab active" data-target="nfa">ε-NFA View</button>
+                    <button class="view-tab" data-target="dfa">DFA View</button>
+                </div>
+                
+                <div class="cy-wrapper">
+                    <div id="cy" class="cy-panel"></div>
+                    <div id="loading" class="loading-hidden">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="details-panel" id="details-panel">
+                <h3 id="details-title">ε-NFA Details</h3>
+                <div class="stats">
+                    <div class="stat-box">
+                        <span class="label">States</span>
+                        <span class="value" id="stat-states">-</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Transitions</span>
+                        <span class="value" id="stat-transitions">-</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Start State</span>
+                        <span class="value" id="stat-start">-</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">Accept States</span>
+                        <span class="value" id="stat-accept" style="font-size:1.1rem;word-break:break-all;">-</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
